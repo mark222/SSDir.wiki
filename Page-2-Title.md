@@ -1,1 +1,0 @@
-this is page 2. How to create a structure?
