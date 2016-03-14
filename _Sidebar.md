@@ -1,5 +1,5 @@
-#2 General Information
+<b>General Information</b>
 
-#2 Installation & Deployment
+Installation & Deployment
 
-#2 Architecture
+Architecture
