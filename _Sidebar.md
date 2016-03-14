@@ -9,4 +9,7 @@ Installation & Deployment
 [[Privacy|Privacy]]<br>
 [[Photo Management|Photo Management]]<br>
 [[PowerChurch Sync|PowerChurch Sync]]<br>
-[[PowerChurch Sync|PowerChurch Sync]]<br>
+[[Operational Modes|Operational Modes]]<br>
+[[Operational Modes|Operational Modes]]<br>
+[[Operational Modes|Operational Modes]]<br>
+[[Operational Modes|Operational Modes]]<br>
