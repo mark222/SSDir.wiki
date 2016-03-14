@@ -8,3 +8,5 @@ Installation & Deployment
 [[Security|Security]]<br>
 [[Privacy|Privacy]]<br>
 [[Photo Management|Photo Management]]<br>
+[[PowerChurch Sync|PowerChurch Sync]]<br>
+[[PowerChurch Sync|PowerChurch Sync]]<br>
