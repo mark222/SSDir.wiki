@@ -1,8 +1,8 @@
-#1 SSDir Architecture
+# SSDir Architecture
 
 The following is a couple of points about how the application is architected and some of the key design decisions that help in understanding the code base.
 
-#2 Data Model
+## Data Model
 
 The first, and to some perhaps the most surprising architecture feature is the lack of a database. SSDir has no underlying SQL database for the directory data. The original design did in fact take a traditional approach with a series of tables, foreign keys, and a full set of mapping classes to read and write the tables to/from Plain Old Java Objects (POJOs). As the design quickly evolved, all the usual O/R mapping problems reared up including the need for intermediate key tables for N:N relationships, the difficultly of changing the data model slowed the rapid pace of developing key features, and the deployment complexity the database software itself. The [Hibernate ORM](http://hibernate.org/) tool offered some relief, but brought complexities of its own.
 
@@ -12,7 +12,7 @@ A second realization was that the amount of data to be managed and searched is v
 
 Since the directory does support online updates, the model must be safe and robust for updates from concurrent users. Each user executes as a thread in the web server. Making each object in the model thread-safe is difficult to do properly and can result in complex locking (and deadlock) scenarios that are hard to predict. Instead, a holistic approach is taken whereby a thread servicing a user request declares it's intent to READ or WRITE the model before it access the model in any way. A model manager (the Dir object) manages these thread-based access requests in a multi-reader, single-writer style. Since 99% of all requests are read-only, almost all requests can safely execute on the model concurrently. When a thread requests write access, it is blocked until there are no current readers, and then is given exclusive access to the model. When that thread completes it's model updates, the updated model is persisted to disk (see next section), and then the model is made available to any waiting reader threads.
 
-#2 Persistence
+## Persistence
 
 The directory data is persisted to disk in a single file stored in JSON format. Optionally the JSON file can be encrypted so that the directory data is secure even if an intruder gains access to the server disk files. The JSON file is read and written to/from POJOs using the [Jackson](https://github.com/FasterXML/jackson) project. The directory data is loaded when the server starts and it written only if an update is made (either by running the PowerChurch synchronization, or by a user making an update to their profile).
 
