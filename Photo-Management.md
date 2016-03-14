@@ -1,0 +1,1 @@
+...TODO: Note how photos are stored on-disk (not in memory like other dir data). File name is keyed by person or family ID. Note use of 3rd party library to automatically size/crop uploaded photos. Describe 2-step photo upload process.
